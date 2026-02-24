@@ -1,17 +1,25 @@
-var spd = 4;
-var flip = 1;
+hsp = (keyboard_check(vk_right) - keyboard_check(vk_left)) * walk;
+vsp += grav;
 
-with (obj_controller) {
-    if (loop_count mod 2 == 1) flip = -1;
+if (place_meeting(x, y + 1, obj_wall)) {
+    if (keyboard_check_pressed(vk_up)) {
+        vsp = jump;
+    }
 }
 
-var h = (keyboard_check(vk_right) - keyboard_check(vk_left)) * flip;
-var v = keyboard_check(vk_down) - keyboard_check(vk_up);
-
-if (!place_meeting(x + h * spd, y, obj_wall)) {
-    x += h * spd;
+if (!place_meeting(x + hsp, y, obj_wall)) {
+    x += hsp;
 }
 
-if (!place_meeting(x, y + v * spd, obj_wall)) {
-    y += v * spd;
+if (!place_meeting(x, y + vsp, obj_wall)) {
+    y += vsp;
+} else {
+    while (!place_meeting(x, y + sign(vsp), obj_wall)) {
+        y += sign(vsp);
+    }
+    vsp = 0;
+}
+
+if (y > room_height) {
+    room_restart();
 }
